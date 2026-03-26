@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>寻龙学院｜HR AI 小工具作品集</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>
+            <span class="header-part header-main">寻龙学院</span>
+            <span class="header-part header-separator">|</span>
+            <span class="header-part header-sub">HR AI 小工具作品集</span>
+        </h1>
+        <div>
+            探索创新HR工具，提升工作效率
+        </div>
+    </header>
+    <main>
+        <section class="filters">
+            <div class="filter-group" style="flex: 1;">
+                <input type="text" id="search-input" placeholder="搜索工具名称、作者..." style="width: 100%; padding: 10px 16px; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 14px; transition: all 0.3s ease;">
+            </div>
+            <div class="filter-group">
+                <div class="tooltip-container">
+                    <label for="yang-triangle">杨三角维度：</label>
+                    <div class="tooltip">
+                        <h4>杨三角维度分类逻辑</h4>
+                        <ul>
+                            <li><strong>员工能力</strong>：提升员工知识、技能、素质相关工具</li>
+                            <li><strong>员工思维</strong>：改善员工体验、动机、氛围相关工具</li>
+                            <li><strong>员工治理</strong>：优化流程、提供支持相关工具</li>
+                            <li><strong>综合维度</strong>：跨多个维度的复杂工具</li>
+                        </ul>
+                    </div>
+                </div>
+                <select id="yang-triangle">
+                    <option value="all">全部</option>
+                    <option value="员工能力">员工能力</option>
+                    <option value="员工思维">员工思维</option>
+                    <option value="员工治理">员工治理</option>
+                    <option value="综合">综合</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <div class="tooltip-container">
+                    <label for="problem-type">解决问题类型：</label>
+                    <div class="tooltip">
+                        <h4>解决问题类型分类逻辑</h4>
+                        <ul>
+                            <li><strong>流程提效类</strong>：简化手工流程，减少重复操作</li>
+                            <li><strong>信息处理类</strong>：分析、整理、管理信息数据</li>
+                            <li><strong>决策辅助类</strong>：提供分析支持，辅助判断决策</li>
+                            <li><strong>互动/效率小工具类</strong>：提升互动体验，辅助日常工作</li>
+                        </ul>
+                    </div>
+                </div>
+                <select id="problem-type">
+                    <option value="all">全部</option>
+                    <option value="流程提效类">流程提效类</option>
+                    <option value="信息处理类">信息处理类</option>
+                    <option value="决策辅助类">决策辅助类</option>
+                    <option value="互动/效率小工具类">互动/效率小工具类</option>
+                </select>
+            </div>
+            <button id="clear-filters">清空筛选</button>
+            <button id="excel-import" style="padding: 10px 20px; background-color: var(--success); color: white; border: none; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.3s ease; box-shadow: 0 2px 4px rgba(46, 213, 115, 0.2);">
+                导入数据
+            </button>
+        </section>
+        <div id="import-form" style="display: none; margin: 20px 0; padding: 20px; background-color: #f8f9fa; border-radius: 8px; border: 1px solid #e0e0e0;">
+            <h3 style="margin-bottom: 15px; font-size: 16px; font-weight: 600;">数据导入</h3>
+            
+            <div style="margin-bottom: 20px; padding: 15px; background-color: #e3f2fd; border-radius: 8px; border-left: 4px solid #2196f3;">
+                <p style="margin: 0; font-size: 13px; color: #1976d2; line-height: 1.6;">
+                    <strong>💡 一键导入说明：</strong><br>
+                    选择包含Excel表格和图片的文件夹，系统会自动识别并导入。<br>
+                    Excel文件命名建议：工具数据.xlsx<br>
+                    图片命名格式：作者编号+作者名+图片序号（如：01桃兮1.png）
+                </p>
+            </div>
+            
+            <div style="margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 5px; font-weight: 500; color: #333;">选择文件夹（一键导入）：</label>
+                <input type="file" id="folder-input" webkitdirectory directory multiple style="padding: 10px; border: 2px dashed #2196f3; border-radius: 8px; width: 100%; background-color: #fff; cursor: pointer; transition: all 0.3s ease;">
+                <p style="margin-top: 8px; font-size: 12px; color: #666;">点击选择包含Excel和图片的文件夹</p>
+            </div>
+            
+            <div style="margin: 20px 0; padding: 15px; background-color: #fff; border-radius: 8px; border: 1px solid #e0e0e0;">
+                <p style="margin: 0 0 10px 0; font-size: 13px; color: #666; font-weight: 500;">或者分别上传：</p>
+                <div style="margin-bottom: 15px;">
+                    <label style="display: block; margin-bottom: 5px; font-size: 13px; color: #555;">Excel 表格：</label>
+                    <input type="file" id="excel-file" accept=".xlsx, .xls" style="padding: 8px; border: 1px solid #e0e0e0; border-radius: 4px; width: 100%; font-size: 13px;">
+                </div>
+                <div>
+                    <label style="display: block; margin-bottom: 5px; font-size: 13px; color: #555;">图片文件夹：</label>
+                    <input type="file" id="image-folder" webkitdirectory directory multiple accept=".jpg, .jpeg, .png, .gif, .webp" style="padding: 8px; border: 1px solid #e0e0e0; border-radius: 4px; width: 100%; font-size: 13px;">
+                </div>
+            </div>
+            
+            <div style="display: flex; gap: 10px;">
+                <button id="import-button" style="padding: 10px 20px; background-color: var(--primary); color: white; border: none; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.3s ease; box-shadow: 0 2px 4px rgba(255, 71, 87, 0.2);">开始导入</button>
+                <button id="cancel-import" style="padding: 10px 20px; background-color: #f0f0f0; border: 1px solid #ddd; border-radius: 8px; font-size: 14px; cursor: pointer; transition: all 0.3s ease;">取消</button>
+            </div>
+        </div>
+        <section class="top-liked" style="margin: 20px 0; padding: 20px; background-color: #f8f9fa; border-radius: 8px; border: 1px solid #e0e0e0;">
+            <h2 style="font-size: 18px; font-weight: 600; margin-bottom: 15px; color: var(--dark);">点赞排行</h2>
+            <div id="top-liked-tools" style="display: flex; gap: 15px; overflow-x: auto; padding-bottom: 10px;">
+                <!-- 点赞排行工具将通过 JavaScript 动态生成 -->
+            </div>
+        </section>
+        <section class="tools-grid" id="tools-grid">
+            <!-- 工具卡片将通过 JavaScript 动态生成 -->
+        </section>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
